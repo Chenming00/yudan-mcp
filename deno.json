@@ -1,0 +1,7 @@
+{
+  "tasks": {
+    "test": "deno test --allow-env --frozen test/server_test.ts",
+    "check": "deno check --frozen supabase/functions/yudan-mcp/index.ts test/server_test.ts"
+  },
+  "fmt": { "lineWidth": 105, "indentWidth": 2 }
+}

@@ -1,0 +1,9 @@
+.env
+.env.*
+*.secret
+*.local
+*.private.*
+node_modules/
+.DS_Store
+supabase/.temp/
+supabase/.branches/

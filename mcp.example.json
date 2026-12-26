@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "yudan-mcp": {
+      "type": "http",
+      "url": "https://bmrkjsomdbypqoaidsck.supabase.co/functions/v1/yudan-mcp",
+      "headers": {
+        "Authorization": "Bearer <YUDAN_MCP_TOKEN>"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+project_id = "yudan-mcp"
+
+[functions.yudan-mcp]
+# The handler verifies a dedicated bearer token before creating an MCP session.
+verify_jwt = false
+entrypoint = "./functions/yudan-mcp/index.ts"
