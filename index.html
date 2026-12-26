@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>鱼蛋 MCP 接入指南</title>
+<meta name="description" content="在 Muse 或其他 MCP 客户端接入鱼蛋物品库。提供只读连接配置、可复制的提问示例和常见问题解答。">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.25.8-.56v-2.1c-3.23.7-3.92-1.36-3.92-1.36-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a10.86 10.86 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.15v3.13c0 .31.22.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.7 2.4 2.4 4.6-4.8"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 20 3l2 2m-6 2 2 2"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol><symbol id="i-low" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16M9 10v5m5-3v3m5-1v1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M12 13v2m0 3h.01"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="m3 5 5-2a4 4 0 0 0 8 0l5 2 2 5-5 2v9H6v-9l-5-2 2-5Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol></svg>
+<a href="#guide" class="skip">跳到接入指南</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><img src="./mark.svg" alt="" width="42" height="34">鱼蛋 MCP</a>
+  <nav id="nav" aria-label="页内导航"><a href="#guide">接入指南</a><a href="#tools">工具与示例</a><a href="#faq">常见问题</a></nav>
+  <a class="repo" href="https://github.com/Chenming00/yudan-mcp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+  <button class="menu tiny" aria-label="切换导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="#i-menu"/></svg></button>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap splash">
+    <div class="intro">
+      <div class="badgeline"><span class="badge"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg>只读访问</span><span class="protocol">Streamable HTTP</span></div>
+      <h1>鱼蛋物品库 <span>MCP</span></h1>
+      <p>在 Muse 里查库存、看临期批次、核对待收货清单。</p>
+      <div class="actions"><button class="primary" data-copy="endpoint"><svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>复制 MCP 地址</button><a class="secondary" href="#guide">查看接入步骤 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="illustration"><img src="./fish.svg" alt="" width="440" height="290"></div>
+  </div></div>
+
+  <section id="guide" class="wrap">
+    <h2>接入指南</h2>
+    <div class="how">
+      <ol>
+        <li><h3>添加 MCP 服务</h3><p>在支持自定义 MCP 的 Muse 或其他客户端里，新建远程服务，选择 <b>Streamable HTTP</b> 并粘贴服务器地址。</p></li>
+        <li><h3>填写只读令牌</h3><p>在 Bearer Token 栏填入专用令牌。也可以使用自定义请求头。<a href="#auth">查看填写方式</a></p></li>
+        <li><h3>确认连接</h3><p>保存后请助手调用 <code>check_connection</code>。当 <code>connected</code> 和 <code>readOnly</code> 都是 <code>true</code> 时即可使用。</p>
+        <button class="textbutton" data-copy="say-5"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>复制验证语句</button></li>
+      </ol>
+      <div class="config">
+        <div class="tabs" role="tablist" aria-label="配置格式">
+          <button role="tab" id="params-tab" aria-controls="params" aria-selected="true"><svg aria-hidden="true" class="icon"><use href="#i-list"/></svg>连接参数</button>
+          <button role="tab" id="json-tab" aria-controls="json" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg>JSON 配置</button>
+        </div>
+        <div role="tabpanel" id="params" aria-labelledby="params-tab">
+          <dl>
+            <div><dt>服务名称</dt><dd><code id="name">yudan-mcp</code><button class="tiny" data-copy="name" aria-label="复制服务名称" title="复制服务名称"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></dd></div>
+            <div><dt>传输方式</dt><dd>Streamable HTTP</dd></div>
+            <div><dt>服务器地址</dt><dd><code id="endpoint">https://bmrkjsomdbypqoaidsck.supabase.co/functions/v1/yudan-mcp</code><button class="tiny" data-copy="endpoint" aria-label="复制服务器地址" title="复制服务器地址"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></dd></div>
+            <div><dt>请求头</dt><dd><code>Authorization: Bearer <em>&lt;你的令牌&gt;</em></code></dd></div>
+          </dl>
+        </div>
+        <div role="tabpanel" hidden id="json" aria-labelledby="json-tab">
+          <pre id="template">{
+  "mcpServers": {
+    "yudan-mcp": {
+      "type": "http",
+      "url": "https://bmrkjsomdbypqoaidsck.supabase.co/functions/v1/yudan-mcp",
+      "headers": {
+        "Authorization": "Bearer &lt;YUDAN_MCP_TOKEN&gt;"
+      }
+    }
+  }
+}</pre>
+          <button class="textbutton" data-copy="template"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg>复制 JSON 模板</button>
+        </div>
+        <div class="notice"><svg aria-hidden="true" class="icon"><use href="#i-key"/></svg><span>请在客户端填入令牌。此页面不会收集令牌或查询数据。</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap ruled" id="tools">
+    <h2>工具与示例</h2><p class="lead">复制一句示例，接入后在 Muse 对话里提问。</p>
+    <div class="catalog">
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-box"/></svg></span><h3>查看库存</h3><code>get_stock</code></div><div class="example"><p id="say-0">家里还剩多少湿巾？按规格和单位分开列。</p><button class="tiny" data-copy="say-0" aria-label="复制查看库存示例" title="复制查看库存示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-low"/></svg></span><h3>低库存</h3><code>list_low_stock</code></div><div class="example"><p id="say-1">哪些物品低于最低库存？分别还差多少？</p><button class="tiny" data-copy="say-1" aria-label="复制低库存示例" title="复制低库存示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-clock"/></svg></span><h3>临期批次</h3><code>list_expiring</code></div><div class="example"><p id="say-2">未来 14 天哪些物品会到期？按日期排序。</p><button class="tiny" data-copy="say-2" aria-label="复制临期批次示例" title="复制临期批次示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-bag"/></svg></span><h3>待收货</h3><code>list_shopping</code></div><div class="example"><p id="say-3">还有哪些东西没收齐？各差多少？</p><button class="tiny" data-copy="say-3" aria-label="复制待收货示例" title="复制待收货示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-shirt"/></svg></span><h3>衣柜清单</h3><code>list_wardrobe</code></div><div class="example"><p id="say-4">衣柜里有哪些外套？按尺码整理一下。</p><button class="tiny" data-copy="say-4" aria-label="复制衣柜清单示例" title="复制衣柜清单示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+      <article><div class="topic"><span class="tile"><svg aria-hidden="true" class="icon"><use href="#i-heart"/></svg></span><h3>连接检查</h3><code>check_connection</code></div><div class="example"><p id="say-5">只调用鱼蛋 MCP 的 check_connection，确认连接和只读状态，不读取物品明细。</p><button class="tiny" data-copy="say-5" aria-label="复制连接检查示例" title="复制连接检查示例"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg></button></div></article>
+    </div>
+  </section>
+  <section class="wrap ruled" id="faq">
+    <h2>常见问题</h2>
+    <div class="questions">
+      <details><summary>拿到网站地址就能查库存吗？<svg aria-hidden="true" class="icon"><use href="#i-chevron"/></svg></summary><p>不能。这个页面只提供接入说明和复制功能。真正的查询在 MCP 客户端发起，需要专用令牌。请把令牌保存在客户端的私密设置中。</p></details>
+      <details id="auth"><summary>在哪里填写令牌？<svg aria-hidden="true" class="icon"><use href="#i-chevron"/></svg></summary><p>如果客户端单独提供 Bearer Token 输入框，只填令牌本身。如果使用自定义请求头，名称填 <code>Authorization</code>，值填 <code>Bearer</code>、一个空格和令牌。两种方式选一种。</p></details>
+      <details><summary>Muse 里没有添加自定义服务的选项怎么办？<svg aria-hidden="true" class="icon"><use href="#i-chevron"/></svg></summary><p>请确认当前版本是否支持自定义 MCP 和请求头。如果支持本地 stdio 命令，可按 <a href="https://github.com/Chenming00/yudan-mcp#仅支持本地-stdio-时">本地接入指南</a> 配置。仅支持预置连接器时，请等待客户端支持自定义 MCP，切勿把令牌粘贴到聊天框。</p></details>
+      <details><summary>连接时出现 401 或 405 怎么办？<svg aria-hidden="true" class="icon"><use href="#i-chevron"/></svg></summary><p>401 通常表示令牌缺失或不匹配，请检查是否多写了一次 Bearer。405 表示请求方式不正确，请选择 Streamable HTTP。直接用浏览器打开 MCP 地址无法检查连接。</p></details>
+      <details><summary>能否用它入库、修改数量或删除记录？<svg aria-hidden="true" class="icon"><use href="#i-chevron"/></svg></summary><p>不能。服务只提供六个固定工具，不接收任意 SQL。服务端在只读事务中运行查询。令牌持有者可读取这些工具允许查看的数据，请勿公开分享。</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap end"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="32" height="26">鱼蛋 MCP</a><a href="https://github.com/Chenming00/yudan-mcp#readme">GitHub 文档 <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><a href="#top">回到顶部 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请手动选择并复制连接参数。完整 JSON 模板见 GitHub 文档。</noscript>
+</body></html>
